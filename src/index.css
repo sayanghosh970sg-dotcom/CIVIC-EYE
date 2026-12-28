@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f7f9fc;
+    color: #263445;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #142b4a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563a6;
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  background: #ffffff;
+  color: #142b4a;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 6px 18px rgba(20, 43, 74, 0.16);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Very subtle structural grid for institutional sections */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Reusable component classes */
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-white shadow-soft;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-line-strong hover:shadow-elevated;
+  }
+
+  /* Primary Navy Button — key actions & navigation CTAs */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors duration-150 hover:bg-navy-800 active:bg-navy-950 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Secondary Blue Button — supporting high-visibility actions */
+  .btn-blue {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors duration-150 hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Muted Teal Button — strictly for positive/success actions */
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors duration-150 hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Outline Secondary Button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition-colors duration-150 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Backwards-compatible navy alias */
+  .btn-navy {
+    @apply btn-primary;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15;
+    min-height: 44px;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy-900;
+  }
+}
+
+/* Validation after user interaction */
+.field-input:user-invalid,
+.field-input.user-invalid-fallback {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.field-input:user-invalid:focus,
+.field-input.user-invalid-fallback:focus {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+}
+
+/* Responsive Admin Table with @container query */
+.responsive-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.civic-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.civic-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+.civic-table thead th {
+  background-color: #f7f9fc;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.civic-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.civic-table tbody tr:hover {
+  background-color: #f7f9fc;
+}
+
+.civic-table tbody th,
+.civic-table tbody td {
+  border-bottom: 1px solid #eef2f6;
+}
+
+@container (width < 780px) {
+  .civic-table,
+  .civic-table thead,
+  .civic-table tbody,
+  .civic-table tr,
+  .civic-table th,
+  .civic-table td {
+    display: block;
+  }
+
+  .civic-table thead {
+    display: none;
+  }
+
+  .civic-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
+    overflow: hidden;
+  }
+
+  .civic-table tbody tr:hover {
+    background: #ffffff;
+  }
+
+  .civic-table tbody th {
+    background: #f7f9fc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1rem;
+  }
+
+  .civic-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #eef2f6;
+    text-align: right;
+  }
+
+  .civic-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .civic-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Native <dialog> styling */
+dialog.civic-dialog {
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  max-width: min(92vw, 44rem);
+  width: 100%;
+  box-shadow: 0 20px 48px -12px rgba(20, 43, 74, 0.28);
+  background: #ffffff;
+  color: #263445;
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.civic-dialog::backdrop {
+  background: rgba(15, 34, 59, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+dialog.civic-dialog[open] {
+  animation: fadeUp 0.18s ease-out;
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  box-shadow: 0 10px 26px -6px rgba(20, 43, 74, 0.2) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 248px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 6px 14px rgba(20, 43, 74, 0.12) !important;
+}
+
+/* Subtle marker hover */
+.civic-map-marker {
+  transition: transform 0.15s ease;
+}
+.civic-map-marker:hover {
+  transform: scale(1.08);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
